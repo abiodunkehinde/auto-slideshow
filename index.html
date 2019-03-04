@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Auto Slideshow</title>
+  <style>
+    body { background: #f1f2f6; height: 100vh; display: flex; justify-content: center; align-items: center; margin: 0; }
+    .slideshow { width: 400px; height: 250px; overflow: hidden; border-radius: 16px; position: relative; }
+    .slide { position: absolute; width: 100%; height: 100%; background-size: cover; opacity: 0; transition: 1s; }
+    .slide.active { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="slideshow">
+    <div class="slide active" style="background:linear-gradient(45deg,#ff9ff3,#f368e0);"></div>
+    <div class="slide" style="background:linear-gradient(45deg,#6c5ce7,#a29bfe);"></div>
+    <div class="slide" style="background:linear-gradient(45deg,#00cec9,#55a3ff);"></div>
+  </div>
+  <script>
+    let i = 0;
+    const slides = document.querySelectorAll('.slide');
+    setInterval(() => {
+      slides[i].classList.remove('active');
+      i = (i + 1) % slides.length;
+      slides[i].classList.add('active');
+    }, 3000);
+  </script>
+</body>
+</html>
